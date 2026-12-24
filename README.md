@@ -14,9 +14,9 @@ No coverage result is committed. Vitest emits one Clover report per isolated tes
 
 | Source file | Matching test | All-test file coverage | Matching-test coverage | Other covering tests | Why it matters |
 | --- | --- | ---: | ---: | ---: | --- |
-| `code/src/formatCurrency.ts` | `code/tests/formatCurrency.test.ts` | 100% | 50% | 1 | Global coverage hides that half of the executable lines are exercised by another test file. |
+| `code/src/formatCurrency.ts` | `code/tests/formatCurrency.test.ts` | 88.89% | 55.56% | 1 | Global coverage hides that a third of the executable lines are exercised only by another test file. |
 | `code/src/discount.ts` | `code/tests/discount.test.ts` | 100% | 100% | 0 | The matching test owns this file's coverage. |
-| Project total | - | 100% | - | - | Perfect global coverage still does not prove the belonging test owns its source file. |
+| Project total | - | 90.91% | - | - | Global coverage is healthy while one file still needs better direct tests. |
 
 Parity enforces these thresholds in `parity.yaml`:
 
@@ -45,9 +45,9 @@ parity test --config=parity.yaml --format=json --show-tests
 
 Expected highlights from the JSON output:
 
-- `formatCurrency.ts`: `minimum-coverage = 100%`, `matched-coverage = 50%`, `coverage-attribution = 2|1`.
+- `formatCurrency.ts`: `minimum-coverage = 88.89%`, `matched-coverage = 55.56%`, `coverage-attribution = 2|1`.
 - `discount.ts`: `minimum-coverage = 100%`, `matched-coverage = 100%`, `coverage-attribution = 1|0`.
-- `global_coverage = 100` and `passed = true`.
+- `global_coverage = 90.91` and `passed = true`.
 
 ## CI
 
